@@ -1,0 +1,29 @@
+import React from 'react';
+import 'boxicons/css/boxicons.min.css';
+
+const WarnaInspo= () => {
+  const warna = [
+    { color: '#F8C8DC', name: 'Soft Morning Glow' },
+    { color: '#E2A76F', name: 'Golden Hour Warmth' },
+    { color: '#B58B73', name: 'Mocha Radiance' },
+    { color: '#A07188', name: 'Plum Serenity' },
+  ];
+
+  return (
+    <div className="flex flex-col items-center justify-center space-y-4 rounded-2xl p-3 shadow-lg">
+      {warna.map((shade, index) => (
+        <div
+          key={index}
+          className="w-12 h-12 flex items-center justify-center rounded-2xl border-2 border-white
+                     transition-all duration-300 hover:scale-110 cursor-pointer hover:border-white"
+          style={{ backgroundColor: shade.color }}
+          title={shade.name}
+        >
+          <i className="bx bx-star text-xl" style={{ color: '#000' }}></i>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default WarnaInspo;

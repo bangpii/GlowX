@@ -1,0 +1,30 @@
+import React from 'react';
+import { PaintBrush } from "phosphor-react";
+
+const WarnaBlush = ({ onSelectColor }) => {
+  const warna = [
+    { color: '#FFDAB9', name: 'Peach Glow' },
+    { color: '#FFB6C1', name: 'Rosy Pink' },
+    { color: '#FF7F50', name: 'Coral Bloom' },
+    { color: '#C71585', name: 'Berry Flush' },
+  ];
+
+  return (
+    <div className="flex flex-col items-center justify-center space-y-4 rounded-2xl p-3 shadow-lg">
+      {warna.map((shade, index) => (
+        <div
+          key={index}
+          onClick={() => onSelectColor(shade.color)}
+          className="w-12 h-12 flex items-center justify-center rounded-2xl border-2 border-white
+                     transition-all duration-300 hover:scale-110 cursor-pointer hover:border-white"
+          style={{ backgroundColor: shade.color }}
+          title={shade.name}
+        >
+          <PaintBrush size={22} color="#000" weight="fill" />
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default WarnaBlush;
